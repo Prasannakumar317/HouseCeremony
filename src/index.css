@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+:root {
+  /* Royal Indian Heritage Primary Palette */
+  --royal-emerald: #064E3B;
+  --peacock-teal: #006D77;
+  --royal-sapphire: #183B75;
+  --royal-purple: #512B81;
+  --wine-maroon: #801B40;
+  --rani-pink: #C52C72;
+
+  /* Royal Indian Heritage Secondary Palette */
+  --royal-saffron: #E88C24;
+  --champagne-gold: #D4AF37;
+  --rose-gold: #C98E7D;
+  --pastel-lavender: #E8DDF5;
+  --lotus-pink: #F7D8E4;
+  --pearl-ivory: #FFF8E7;
+
+  /* Metallic Gold Stops */
+  --gold-bronze: #A67C24;
+  --gold-champagne: #D4AF37;
+  --gold-highlight: #F8E7A1;
+  --gold-antique: #B8860B;
+}
+
+@theme {
+  --color-emerald-royal: #064E3B;
+  --color-teal-peacock: #006D77;
+  --color-sapphire-royal: #183B75;
+  --color-purple-royal: #512B81;
+  --color-wine: #801B40;
+  --color-rani: #C52C72;
+  --color-saffron: #E88C24;
+  --color-gold-champagne: #D4AF37;
+  --color-rose-gold: #C98E7D;
+  --color-lavender-pastel: #E8DDF5;
+  --color-lotus: #F7D8E4;
+  --color-pearl: #FFF8E7;
+
+  --font-royal: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Lora", "Poppins", Georgia, serif;
+  --font-ui: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Serif Telugu", "Cormorant Garamond", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    background-color: var(--pearl-ivory);
+    color: #2F1B25;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-royal {
+  font-family: var(--font-royal);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-lora {
+  font-family: var(--font-body);
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+}
+
+/* Realistic Metallic Gold Typography */
+.metallic-gold-text {
+  background: linear-gradient(
+    135deg,
+    #A67C24 0%,
+    #F8E7A1 26%,
+    #D4AF37 50%,
+    #B8860B 72%,
+    #F8E7A1 88%,
+    #A67C24 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.metallic-gold-text-dark {
+  background: linear-gradient(
+    135deg,
+    #8A6214 0%,
+    #D4AF37 32%,
+    #A67C24 56%,
+    #B8860B 78%,
+    #7B540E 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic Gold Gradient Button with Shine Sweep */
+.btn-royal-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #A67C24 0%, #D4AF37 42%, #F8E7A1 62%, #B8860B 100%);
+  color: #2A160B;
+  box-shadow: 0 10px 28px rgba(166, 124, 36, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-royal-gold::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.52), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+}
+
+.btn-royal-gold:hover::after {
+  left: 125%;
+}
+
+.btn-royal-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Silk & Banarasi Brocade Background Textures */
+.silk-emerald-bg {
+  background-color: #064E3B;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 15% 80%, rgba(0, 109, 119, 0.35) 0%, transparent 50%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.03) 0px,
+      rgba(212, 175, 55, 0.03) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+}
+
+.silk-purple-bg {
+  background-color: #512B81;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(232, 221, 245, 0.16) 0%, transparent 58%),
+    radial-gradient(circle at 12% 85%, rgba(197, 44, 114, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 88% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+    repeating-linear-gradient(
+      60deg,
+      rgba(248, 231, 161, 0.035) 0px,
+      rgba(248, 231, 161, 0.035) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+.silk-teal-bg {
+  background-color: #006D77;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(248, 231, 161, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 85% 80%, rgba(6, 78, 59, 0.5) 0%, transparent 52%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.04) 0px,
+      rgba(212, 175, 55, 0.04) 1.5px,
+      transparent 1.5px,
+      transparent 16px
+    );
+}
+
+.silk-sapphire-bg {
+  background-color: #183B75;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, transparent 58%),
+    radial-gradient(circle at 10% 15%, rgba(81, 43, 129, 0.35) 0%, transparent 48%),
+    repeating-linear-gradient(
+      30deg,
+      rgba(248, 231, 161, 0.035) 0px,
+      rgba(248, 231, 161, 0.035) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+}
+
+.silk-ivory-bg {
+  background-color: #FFF8E7;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(247, 216, 228, 0.55) 0%, transparent 44%),
+    radial-gradient(circle at 88% 42%, rgba(232, 221, 245, 0.52) 0%, transparent 45%),
+    radial-gradient(circle at 22% 82%, rgba(232, 140, 36, 0.08) 0%, transparent 46%),
+    radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.silk-wine-bg {
+  background-color: #801B40;
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(247, 216, 228, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(197, 44, 114, 0.25) 0%, transparent 50%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(248, 231, 161, 0.04) 0px,
+      rgba(248, 231, 161, 0.04) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
+.silk-gallery-bg {
+  background: linear-gradient(180deg, #FDF7EC 0%, #EEF6F4 52%, #F3F6FA 100%);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(6, 78, 59, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(24, 59, 117, 0.08) 0%, transparent 45%);
+}
+
+.silk-closing-bg {
+  background: linear-gradient(145deg, #801B40 0%, #512B81 55%, #3B185F 100%);
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 18% 80%, rgba(197, 44, 114, 0.24) 0%, transparent 48%),
+    linear-gradient(145deg, #801B40 0%, #512B81 58%, #3B185F 100%);
+}
+
+/* Velvet Curtain Fold Texture */
+.velvet-curtain {
+  background: repeating-linear-gradient(
+    90deg,
+    #5A0F2B 0px,
+    #801B40 12px,
+    #9E2452 22px,
+    #6B1334 34px,
+    #4E0C24 44px
+  );
+  box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Carved Teak Wood Door Texture */
+.teak-door {
+  background:
+    linear-gradient(135deg, rgba(248, 231, 161, 0.07) 0%, transparent 42%, rgba(0, 0, 0, 0.3) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #5B351E 0px,
+      #6C4126 7px,
+      #4F2C18 14px,
+      #73462A 22px,
+      #57321C 29px
+    );
+}
+
+/* Animations */
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(1.5px);
+  }
+}
+
+@keyframes bellSwing {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes diyaFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.96;
+  }
+  30% {
+    transform: scaleY(1.09) scaleX(0.95) skewX(1.5deg);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(0.94) scaleX(1.04) skewX(-1.5deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes slowMandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-sway-slow {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-sway-delayed {
+  animation: gentleSway 6.3s ease-in-out 1.1s infinite;
+  transform-origin: top center;
+}
+
+.animate-bell-swing {
+  animation: bellSwing 4.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-diya-flame {
+  animation: diyaFlicker 2.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-mandala-slow {
+  animation: slowMandalaSpin 95s linear infinite;
+}
+
+/* Arch Card Top Shape */
+.indian-arch-card {
+  border-top-left-radius: 140px;
+  border-top-right-radius: 140px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sway-slow,
+  .animate-sway-delayed,
+  .animate-bell-swing,
+  .animate-diya-flame,
+  .animate-mandala-slow {
+    animation: none !important;
+  }
+  .btn-royal-gold::after {
+    display: none;
+  }
+}
