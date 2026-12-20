@@ -7,7 +7,6 @@ import EventDetails from './components/EventDetails';
 import CountdownTimer from './components/CountdownTimer';
 import VenueLocation from './components/VenueLocation';
 import CeremonyTimeline from './components/CeremonyTimeline';
-import HomeGallery from './components/HomeGallery';
 import FamilyWelcome from './components/FamilyWelcome';
 import ShareInvitation from './components/ShareInvitation';
 import Footer from './components/Footer';
@@ -56,7 +55,6 @@ export default function App() {
         <CountdownTimer />
         <CeremonyTimeline />
         <VenueLocation />
-        <HomeGallery />
         <FamilyWelcome />
         <ShareInvitation />
         <Footer />

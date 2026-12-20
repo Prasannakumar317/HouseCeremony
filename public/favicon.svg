@@ -1,17 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#FFF8ED" />
-  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#C5A059" stroke-width="2" />
+  <defs>
+    <linearGradient id="favGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A67C24" />
+      <stop offset="42%" stop-color="#F8E7A1" />
+      <stop offset="72%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B8860B" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#064E3B" />
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="url(#favGold)" stroke-width="2.5" />
   <!-- Sacred Kalash & Mango Leaves -->
-  <path d="M32 10C29 14 25 18 22 22C25 22 29 20 32 16C35 20 39 22 42 22C39 18 35 14 32 10Z" fill="#78834E" />
-  <path d="M24 19C20 19 16 21 15 24C19 25 23 24 27 22" fill="#78834E" opacity="0.88" />
-  <path d="M40 19C44 19 48 21 49 24C45 25 41 24 37 22" fill="#78834E" opacity="0.88" />
+  <path d="M32 10C29 14 25 18 22 22C25 22 29 20 32 16C35 20 39 22 42 22C39 18 35 14 32 10Z" fill="#2A9D6F" stroke="#F8E7A1" stroke-width="0.6" />
+  <path d="M24 19C20 19 16 21 15 24C19 25 23 24 27 22" fill="#006D77" />
+  <path d="M40 19C44 19 48 21 49 24C45 25 41 24 37 22" fill="#006D77" />
   <!-- Coconut -->
-  <circle cx="32" cy="24" r="5.5" fill="#603D29" />
-  <path d="M28 21.5C30 20 34 20 36 21.5" stroke="#C5A059" stroke-width="1" stroke-linecap="round" />
+  <circle cx="32" cy="24" r="5.5" fill="#73462A" stroke="#F8E7A1" stroke-width="0.9" />
   <!-- Kalash Pot -->
-  <path d="M24 28H40L38.5 31.5C43 34 45 39 44 45C43 50 38 54 32 54C26 54 21 50 20 45C19 39 21 34 25.5 31.5L24 28Z" fill="#C5A059" stroke="#8B2028" stroke-width="1.5" />
-  <path d="M23 36C27 38 37 38 41 36" stroke="#8B2028" stroke-width="1.4" stroke-linecap="round" />
-  <!-- Swastik / Sacred Tilak Mark -->
-  <circle cx="32" cy="43" r="3" fill="#8B2028" />
-  <circle cx="32" cy="43" r="1.2" fill="#F3A126" />
+  <path d="M24 28H40L38.5 31.5C43 34 45 39 44 45C43 50 38 54 32 54C26 54 21 50 20 45C19 39 21 34 25.5 31.5L24 28Z" fill="url(#favGold)" stroke="#801B40" stroke-width="1.5" />
+  <path d="M23 36C27 38 37 38 41 36" stroke="#FFF8E7" stroke-width="1.4" stroke-linecap="round" />
+  <!-- Sacred Tilak Mark -->
+  <circle cx="32" cy="43" r="3" fill="#801B40" />
+  <circle cx="32" cy="43" r="1.2" fill="#F8E7A1" />
 </svg>

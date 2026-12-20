@@ -1,46 +1,19 @@
 # Griha Pravesham — Digital Housewarming Invitation
 
-A South Indian traditional, interactive digital housewarming invitation built for the **Tatikonda Family** (`Tatikonda Suresh`, `Tatikonda Vimala`, `Navaneeth`) using **React.js**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
+A Royal South Indian traditional, interactive digital housewarming invitation built for the **Tatikonda & Muthyala Families** (`Tatikonda Suresh`, `Tatikonda Vimala`, `Tatikonda Navaneeth`, `Muthyala Amaranth`, `Muthyala Mounika`) using **React.js**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
 
 ## Features
 
-- **Interactive Virtual Ribbon Cutting Entrance**: Carved wooden double doors, mango leaf toran, marigold & jasmine garlands, flickering brass diyas, threshold rangoli, interactive silk ribbon with animated golden scissors, petal & particle burst, and a **Skip Animation** accessibility button.
-- **Traditional South Indian Aesthetic**: Royal Ivory (`#FFF8ED`), Antique Gold (`#C5A059`), Olive Green (`#78834E`), Traditional Maroon (`#8B2028`), Marigold Orange (`#F3A126`), and Wooden Brown (`#603D29`) paired with `Cormorant Garamond`, `Great Vibes`, `Poppins`, and `Noto Serif Telugu`.
-- **Single-File Central Configuration**: Update event details, Muhurtham timings, ceremony timings, venue, gallery photos, and background music in [`src/config/eventConfig.js`](src/config/eventConfig.js).
-- **Live Countdown (`Asia/Kolkata`)**: Updates every second toward `23rd Dec 2026`.
-- **Add to Calendar (`.ics`)**: Generates a downloadable calendar file using the configured date, optional Muhurtham time, and venue.
-- **11 Auspicious Ceremonies Timeline**: Custom traditional SVG illustrations for every ritual from Ganapathi Pooja through Ashirvachanam, with per-ritual timing hidden until confirmed.
-- **Home Photo Gallery & Lightbox**: Responsive 2-column mobile / 3-column desktop grid with touch-swipe lightbox and clearly marked temporary placeholders until family photographs are added.
-- **Traditional Background Music**: Floating play/pause and mute controls with session preference persistence and local instrumental audio (`public/audio/traditional-veena.wav`).
-- **WhatsApp & Web Share Integration**: One-tap WhatsApp invitation message with auto-inserted URL, native Web Share API, and clipboard fallback.
-
-## Project Structure
-
-```text
-public/
-  audio/traditional-veena.wav      # Local instrumental music loop
-  images/home/                     # Place real WebP/AVIF home photos here
-  favicon.svg                      # Custom Kalash favicon
-  og-preview.svg                   # Social / WhatsApp preview artwork
-src/
-  config/eventConfig.js            # Central event configuration
-  utils/calendar.js                # .ics calendar event generator
-  components/
-    RibbonOpening.jsx
-    FloralDecorations.jsx
-    CeremonyIllustrations.jsx
-    InvitationHero.jsx
-    EventDetails.jsx
-    CountdownTimer.jsx
-    VenueLocation.jsx
-    CeremonyTimeline.jsx
-    CeremonyCard.jsx
-    HomeGallery.jsx
-    MusicPlayer.jsx
-    FamilyWelcome.jsx
-    ShareInvitation.jsx
-    Footer.jsx
-```
+- **Interactive Grand Ribbon Cutting Entrance**: Carved wooden double doors, golden architectural arch, maroon velvet curtains, emerald silk backdrop, hanging temple bells, mango leaf toran, marigold/jasmine/rose garlands, symmetrical peacocks, flickering brass diyas, multicoloured rangoli, animated golden scissors, red silk ribbon, petal shower, and a **Skip** button.
+- **Royal South Indian Luxury Heritage Theme**: Emerald Green (`#064E3B`), Peacock Teal (`#006D77`), Royal Sapphire (`#183B75`), Royal Purple (`#512B81`), Deep Wine Maroon (`#801B40`), Rani Pink (`#C52C72`), Royal Saffron (`#E88C24`), Champagne Gold (`#D4AF37`), Rose Gold (`#C98E7D`), Pastel Lavender (`#E8DDF5`), Lotus Pink (`#F7D8E4`), and Pearl Ivory (`#FFF8E7`).
+- **Luxury Typography System**: `Cinzel Decorative`, `Great Vibes`, `Cormorant Garamond`, `Playfair Display`, `Lora`, `Noto Serif Telugu`, and `Poppins` with responsive `clamp()` sizing via CSS variables.
+- **Central Configuration**: Update family names, event date, Muhurtham timings, ceremony timings, venue address, and background music in [`src/config/eventDetails.js`](src/config/eventDetails.js) (`eventConfig.js` re-exports it for compatibility).
+- **Live Countdown (`Asia/Kolkata`)**: Smoothly animated `Playfair Display` numbers counting down to `23rd December 2026`.
+- **Add to Calendar (`.ics`)**: Downloadable calendar event including all hosts, date, optional Muhurtham timing, complete Gangasthan Phase 2 address, and encoded Google Maps search link.
+- **11 Auspicious Ceremonies Timeline**: Arch-shaped heritage cards with custom SVG illustrations for every ritual from Ganapathi Pooja through Ashirvachanam.
+- **Venue & Location**: Formatted `Gangasthan Phase 2, Near Uttara Tirupati, Beside Prashanth Meadows, Nizamabad, Telangana – 503003.` with encoded Google Maps `Get Directions` link and one-tap `Copy Address`.
+- **Traditional Background Music**: Floating golden-bordered play/pause and mute controls with session preference persistence and local instrumental audio (`public/audio/background-music.mp3`).
+- **WhatsApp & Web Share Integration**: One-tap WhatsApp invitation message with exact family list, venue, date, and auto-inserted URL.
 
 ## Local Development
 
@@ -49,8 +22,6 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite in your browser.
-
 ## Production Build
 
 ```bash
@@ -58,17 +29,6 @@ npm run build
 npm run preview
 ```
 
-## Customization Guide
+## Deployment
 
-Edit [`src/config/eventConfig.js`](src/config/eventConfig.js):
-
-1. **Muhurtham Timing**: Set `schedule.muhurthamTime` (e.g. `'08:45 AM IST'`), `schedule.muhurthamTime24h` (`'08:45'`), and `schedule.muhurthamEndTime24h` (`'12:30'`). While empty, no invented clock time is displayed.
-2. **Ceremony Timings**: Fill in `time` for any of the 11 entries in `ceremonies` once finalised. Timings stay hidden while empty.
-3. **Home Photographs**: Save optimized `.webp` or `.avif` photos in `public/images/home/` and set each `src` (e.g. `'./images/home/front-elevation.webp'`). Set `gallery.hideEmptySlots: true` to hide unpopulated slots.
-4. **Embedded Google Map**: Optionally paste a verified Google Maps embed URL into `venue.mapEmbedUrl`.
-5. **Music**: Replace `public/audio/traditional-veena.wav` with another local Veena, Flute, or Nadaswaram track and update `music.src` if needed.
-
-## Deployment (No Backend Required)
-
-- **Vercel / Netlify**: Connect the repository, set build command to `npm run build` and output directory to `dist`.
-- **GitHub Pages**: Build with `npm run build` (`base: './'` is already configured in `vite.config.js`) and publish the `dist/` folder.
+Configured for Vercel (`vercel.json` builds with `node ./node_modules/vite/bin/vite.js build` and outputs to `dist/`) and works on Netlify / GitHub Pages (`base: './'`).

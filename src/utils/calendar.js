@@ -1,21 +1,41 @@
-import { eventConfig } from '../config/eventConfig';
+import { eventDetails } from '../config/eventDetails';
 
 function pad(num) {
   return String(num).padStart(2, '0');
 }
 
+function escapeIcsText(text) {
+  return String(text)
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+
 /**
  * Generates and downloads an .ics calendar event using the configured
- * event date, optional Muhurtham time, and venue details.
+ * event date, optional Muhurtham time, family hosts, and complete venue details.
  */
 export function downloadInvitationCalendar() {
-  const { isoDate, muhurthamTime24h, muhurthamEndTime24h } = eventConfig.schedule;
+  const { isoDate, muhurthamTime24h, muhurthamEndTime24h } = eventDetails.schedule;
   if (!isoDate) return;
 
   const compactDate = isoDate.replace(/-/g, '');
-  const summary = `${eventConfig.event.title} — ${eventConfig.event.hostedBy}`;
-  const location = eventConfig.venue.fullAddress;
-  const description = `${eventConfig.invitationMessages.english}\\n\\nHosts: ${eventConfig.family.members.join(', ')}\\nLocation Map: ${eventConfig.venue.googleMapsUrl}`;
+  const summary = escapeIcsText(
+    `${eventDetails.event.title} — ${eventDetails.event.hostedBy}`
+  );
+  const location = escapeIcsText(eventDetails.venue.singleLineAddress);
+  const description = escapeIcsText(
+    [
+      eventDetails.invitationMessages.english,
+      '',
+      'With Love & Regards:',
+      ...eventDetails.family.members,
+      '',
+      `Venue:\n${eventDetails.venue.fullAddress}`,
+      `Google Maps: ${eventDetails.venue.googleMapsUrl}`,
+    ].join('\n')
+  );
 
   let dateLines = [];
   if (muhurthamTime24h) {
@@ -46,11 +66,11 @@ export function downloadInvitationCalendar() {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Tatikonda Family//Griha Pravesham Invitation//EN',
+    'PRODID:-//Tatikonda and Muthyala Families//Griha Pravesham Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:griha-pravesham-${compactDate}@tatikondafamily`,
+    `UID:griha-pravesham-${compactDate}@tatikonda-muthyala-families`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
     ...dateLines,
     `SUMMARY:${summary}`,
@@ -64,7 +84,7 @@ export function downloadInvitationCalendar() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Tatikonda-Griha-Pravesham-2026.ics';
+  link.download = 'Tatikonda-Muthyala-Griha-Pravesham-2026.ics';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

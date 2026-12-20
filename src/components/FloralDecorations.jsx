@@ -391,6 +391,81 @@ export function PinkWhiteLotus({ className = 'w-16 h-10' }) {
 }
 
 /**
+ * Compact Golden Floral Divider for Family Name Groups
+ */
+export function FamilyFloralDivider({ className = 'my-2.5', light = false }) {
+  const strokeColor = light ? '#F8E7A1' : '#D4AF37';
+  const dotColor = light ? '#F7D8E4' : '#C52C72';
+  return (
+    <div className={`flex items-center justify-center gap-2.5 ${className}`} aria-hidden="true">
+      <span
+        className="h-[1px] w-12 sm:w-20"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${strokeColor})`,
+        }}
+      />
+      <svg viewBox="0 0 44 20" fill="none" className="h-4 w-9 shrink-0">
+        <path d="M22 2 C26 7, 26 13, 22 18 C18 13, 18 7, 22 2 Z" fill={dotColor} stroke={strokeColor} strokeWidth="0.9" />
+        <path d="M22 14 C15 13, 11 8, 12 4 C17 6, 20 10, 22 14 Z" fill={light ? '#F8E7A1' : '#F7D8E4'} stroke={strokeColor} strokeWidth="0.8" />
+        <path d="M22 14 C29 13, 33 8, 32 4 C27 6, 24 10, 22 14 Z" fill={light ? '#F8E7A1' : '#F7D8E4'} stroke={strokeColor} strokeWidth="0.8" />
+        <circle cx="6" cy="10" r="1.8" fill={strokeColor} />
+        <circle cx="38" cy="10" r="1.8" fill={strokeColor} />
+      </svg>
+      <span
+        className="h-[1px] w-12 sm:w-20"
+        style={{
+          background: `linear-gradient(270deg, transparent, ${strokeColor})`,
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * Realistic Golden Scissors SVG for Ribbon-Cutting Ceremony
+ */
+export function GoldenScissors({ className = 'h-16 w-20', snipping = false }) {
+  return (
+    <svg viewBox="0 0 120 90" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="scissorGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#A67C24" />
+          <stop offset="38%" stopColor="#F8E7A1" />
+          <stop offset="70%" stopColor="#D4AF37" />
+          <stop offset="100%" stopColor="#B8860B" />
+        </linearGradient>
+      </defs>
+      {/* Top Blade + Handle */}
+      <g
+        style={{
+          transformOrigin: '60px 45px',
+          transform: snipping ? 'rotate(6deg)' : 'rotate(-16deg)',
+          transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        <path d="M58 43 L114 34 L106 43 L58 49 Z" fill="url(#scissorGold)" stroke="#6B4414" strokeWidth="1.2" />
+        <line x1="60" y1="45" x2="26" y2="27" stroke="url(#scissorGold)" strokeWidth="5.5" strokeLinecap="round" />
+        <ellipse cx="20" cy="24" rx="13" ry="9" transform="rotate(-14 20 24)" stroke="url(#scissorGold)" strokeWidth="5" fill="none" />
+      </g>
+      {/* Bottom Blade + Handle */}
+      <g
+        style={{
+          transformOrigin: '60px 45px',
+          transform: snipping ? 'rotate(-6deg)' : 'rotate(16deg)',
+          transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        <path d="M58 47 L114 56 L106 47 L58 41 Z" fill="url(#scissorGold)" stroke="#6B4414" strokeWidth="1.2" />
+        <line x1="60" y1="45" x2="26" y2="63" stroke="url(#scissorGold)" strokeWidth="5.5" strokeLinecap="round" />
+        <ellipse cx="20" cy="66" rx="13" ry="9" transform="rotate(14 20 66)" stroke="url(#scissorGold)" strokeWidth="5" fill="none" />
+      </g>
+      {/* Pivot Gem */}
+      <circle cx="60" cy="45" r="5" fill="#801B40" stroke="#F8E7A1" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+/**
  * Animated Golden Ornamental Divider
  */
 export function GoldenDivider({ className = 'my-6', light = false }) {

@@ -8,7 +8,7 @@ import {
   Navigation,
   ArrowUp,
 } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { eventDetails } from '../config/eventDetails';
 import { downloadInvitationCalendar } from '../utils/calendar';
 
 export default function ShareInvitation() {
@@ -24,12 +24,25 @@ export default function ShareInvitation() {
   const buildWhatsAppMessage = () => {
     const url = getInvitationUrl();
     return [
-      'With great joy, the Tatikonda Family cordially invites you and your family to our auspicious Griha Pravesham ceremony. Please join us and bless our new beginning.',
+      '🙏 శ్రీ గణేశాయ నమః 🙏',
       '',
-      'With love,',
-      'Tatikonda Suresh, Tatikonda Vimala and Navaneeth.',
+      '🏡 GRIHA PRAVESHAM INVITATION 🏡',
       '',
-      `View our invitation: ${url}`,
+      'With immense joy and happiness, we cordially invite you and your family to our auspicious Housewarming Ceremony.',
+      '',
+      'Your presence and blessings will make our new beginning even more special.',
+      '',
+      `📅 Date: ${eventDetails.schedule.displayDateFull}`,
+      '',
+      '📍 Venue:',
+      eventDetails.venue.fullAddress,
+      '',
+      'With Love & Regards,',
+      '',
+      ...eventDetails.family.members,
+      '',
+      'View our digital invitation:',
+      url,
     ].join('\n');
   };
 
@@ -51,8 +64,8 @@ export default function ShareInvitation() {
   const handleNativeShare = async () => {
     const url = getInvitationUrl();
     const shareData = {
-      title: `${eventConfig.event.title} — ${eventConfig.event.hostedBy}`,
-      text: `With great joy, the ${eventConfig.event.hostedBy} cordially invites you to our Griha Pravesham on ${eventConfig.schedule.displayDateFull}.`,
+      title: `${eventDetails.event.title} — ${eventDetails.event.hostedBy}`,
+      text: `With immense joy, ${eventDetails.event.hostedBy} cordially invite you to our Griha Pravesham on ${eventDetails.schedule.displayDateFull} at ${eventDetails.venue.singleLineAddress}`,
       url,
     };
 
@@ -76,28 +89,28 @@ export default function ShareInvitation() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const hasDate = Boolean(eventConfig.schedule.isoDate);
-  const hasMapUrl = Boolean(eventConfig.venue.googleMapsUrl);
+  const hasDate = Boolean(eventDetails.schedule.isoDate);
+  const hasMapUrl = Boolean(eventDetails.venue.googleMapsUrl);
 
   return (
     <section
       id="share-invitation"
-      className="silk-ivory-bg px-4 py-12 sm:px-8"
+      className="silk-ivory-bg px-4 py-12 sm:px-8 sm:py-16"
       aria-label="Share Invitation and Quick Actions"
     >
       <div className="mx-auto max-w-4xl rounded-3xl border-2 border-[#D4AF37] bg-[#FFF8E7]/95 px-5 py-9 text-center shadow-[0_16px_42px_rgba(81,43,129,0.12)] sm:px-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#006D77]">
+        <p className="font-ui text-xs font-semibold uppercase tracking-[0.26em] text-[#006D77]">
           Share Our Joy
         </p>
-        <h2 className="metallic-gold-text-dark font-royal mt-1 text-2xl font-bold sm:text-3xl">
+        <h2 className="metallic-gold-text-dark font-royal type-section mt-1 font-bold">
           Invite Loved Ones
         </h2>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={handleNativeShare}
-            className="btn-royal-gold inline-flex items-center gap-2 rounded-full border border-[#FFF8E7] px-5 py-2.5 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#801B40]"
+            className="btn-royal-gold type-btn inline-flex items-center gap-2 rounded-full border border-[#FFF8E7] px-5 py-2.5 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#801B40]"
           >
             <Share2 className="h-4 w-4 text-[#801B40]" />
             <span>Share Invitation</span>
@@ -106,7 +119,7 @@ export default function ShareInvitation() {
           <button
             type="button"
             onClick={handleWhatsAppShare}
-            className="inline-flex items-center gap-2 rounded-full border border-[#064E3B] bg-[#064E3B] px-5 py-2.5 text-sm font-semibold text-[#FFF8E7] shadow-sm transition hover:bg-[#04382A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            className="type-btn inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/75 bg-[#064E3B] px-5 py-2.5 font-semibold text-[#FFF8E7] shadow-md transition hover:-translate-y-0.5 hover:bg-[#04382A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
             <MessageCircle className="h-4 w-4 text-[#F8E7A1]" />
             <span>Share on WhatsApp</span>
@@ -115,7 +128,7 @@ export default function ShareInvitation() {
           <button
             type="button"
             onClick={() => copyLinkFallback(getInvitationUrl())}
-            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#F7D8E4]/65 px-5 py-2.5 text-sm font-semibold text-[#801B40] transition hover:bg-[#F7D8E4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            className="type-btn inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#F7D8E4]/75 px-5 py-2.5 font-semibold text-[#801B40] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F7D8E4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
             {copiedLink ? (
               <>
@@ -125,7 +138,7 @@ export default function ShareInvitation() {
             ) : (
               <>
                 <Link2 className="h-4 w-4 text-[#801B40]" />
-                <span>Copy Invitation Link</span>
+                <span>Copy Link</span>
               </>
             )}
           </button>
@@ -134,7 +147,7 @@ export default function ShareInvitation() {
             <button
               type="button"
               onClick={downloadInvitationCalendar}
-              className="inline-flex items-center gap-2 rounded-full border border-[#006D77] bg-[#FFF8E7] px-5 py-2.5 text-sm font-semibold text-[#006D77] transition hover:bg-[#006D77] hover:text-[#FFF8E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              className="type-btn inline-flex items-center gap-2 rounded-full border border-[#006D77] bg-[#FFF8E7] px-5 py-2.5 font-semibold text-[#006D77] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#006D77] hover:text-[#FFF8E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             >
               <CalendarPlus className="h-4 w-4" />
               <span>Add to Calendar</span>
@@ -143,10 +156,10 @@ export default function ShareInvitation() {
 
           {hasMapUrl && (
             <a
-              href={eventConfig.venue.googleMapsUrl}
+              href={eventDetails.venue.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#183B75] bg-[#FFF8E7] px-5 py-2.5 text-sm font-semibold text-[#183B75] transition hover:bg-[#183B75] hover:text-[#FFF8E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              className="type-btn inline-flex items-center gap-2 rounded-full border border-[#183B75] bg-[#FFF8E7] px-5 py-2.5 font-semibold text-[#183B75] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#183B75] hover:text-[#FFF8E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             >
               <Navigation className="h-4 w-4" />
               <span>Get Directions</span>
@@ -156,7 +169,7 @@ export default function ShareInvitation() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-[#512B81]/50 bg-[#E8DDF5]/60 px-4 py-2.5 text-sm font-semibold text-[#512B81] transition hover:bg-[#512B81] hover:text-[#FFF8E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            className="type-btn inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/80 bg-[#E8DDF5]/75 px-4 py-2.5 font-semibold text-[#512B81] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#512B81] hover:text-[#FFF8E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
             <ArrowUp className="h-4 w-4" />
             <span>Back to Top</span>
@@ -164,7 +177,7 @@ export default function ShareInvitation() {
         </div>
 
         {copiedLink && (
-          <p className="mt-3 text-xs font-semibold text-[#064E3B]" role="status">
+          <p className="font-ui mt-3 text-xs font-semibold text-[#064E3B]" role="status">
             Invitation link copied to clipboard.
           </p>
         )}

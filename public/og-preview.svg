@@ -1,12 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#FFF8ED" />
-  <rect x="28" y="28" width="1144" height="574" rx="24" stroke="#C5A059" stroke-width="3" />
-  <rect x="42" y="42" width="1116" height="546" rx="18" stroke="#C5A059" stroke-width="1" stroke-opacity="0.5" />
-  <text x="600" y="150" text-anchor="middle" fill="#8B2028" font-family="serif" font-size="32">॥ శ్రీ గణేశాయ నమః ॥</text>
-  <text x="600" y="230" text-anchor="middle" fill="#603D29" font-family="serif" font-size="28" letter-spacing="6">HOUSEWARMING CEREMONY</text>
-  <text x="600" y="320" text-anchor="middle" fill="#8B2028" font-family="serif" font-weight="bold" font-size="76" letter-spacing="5">GRIHA PRAVESHAM</text>
-  <text x="600" y="385" text-anchor="middle" fill="#C5A059" font-family="serif" font-size="36">గృహ ప్రవేశ మహోత్సవం</text>
-  <line x1="360" y1="425" x2="840" y2="425" stroke="#C5A059" stroke-width="2" />
-  <text x="600" y="482" text-anchor="middle" fill="#603D29" font-family="serif" font-size="34">Tatikonda Family</text>
-  <text x="600" y="535" text-anchor="middle" fill="#78834E" font-family="sans-serif" font-size="24">23rd Dec 2026 • Gangasthan Phase 1, Nizamabad</text>
+  <defs>
+    <linearGradient id="bgRoyal" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064E3B" />
+      <stop offset="52%" stop-color="#512B81" />
+      <stop offset="100%" stop-color="#801B40" />
+    </linearGradient>
+    <linearGradient id="goldMeta" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A67C24" />
+      <stop offset="30%" stop-color="#F8E7A1" />
+      <stop offset="55%" stop-color="#D4AF37" />
+      <stop offset="80%" stop-color="#F8E7A1" />
+      <stop offset="100%" stop-color="#B8860B" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgRoyal)" />
+  <rect x="26" y="26" width="1148" height="578" rx="28" stroke="url(#goldMeta)" stroke-width="4" />
+  <rect x="42" y="42" width="1116" height="546" rx="20" stroke="#F8E7A1" stroke-width="1.5" stroke-opacity="0.55" />
+  <text x="600" y="112" text-anchor="middle" fill="#F8E7A1" font-family="serif" font-size="30">॥ శ్రీ గణేశాయ నమః ॥</text>
+  <text x="600" y="168" text-anchor="middle" fill="#F7D8E4" font-family="serif" font-size="22" letter-spacing="6">CORDIAL HOUSEWARMING INVITATION</text>
+  <text x="600" y="255" text-anchor="middle" fill="url(#goldMeta)" font-family="serif" font-weight="bold" font-size="74" letter-spacing="5">GRIHA PRAVESHAM</text>
+  <text x="600" y="312" text-anchor="middle" fill="#FFF8E7" font-family="serif" font-size="34">గృహ ప్రవేశ మహోత్సవం</text>
+  <line x1="290" y1="346" x2="910" y2="346" stroke="url(#goldMeta)" stroke-width="2" />
+  <text x="600" y="400" text-anchor="middle" fill="#F8E7A1" font-family="serif" font-weight="bold" font-size="32">Tatikonda &amp; Muthyala Families</text>
+  <text x="600" y="446" text-anchor="middle" fill="#FFF8E7" font-family="serif" font-size="21">Tatikonda Suresh &amp; Tatikonda Vimala • Tatikonda Navaneeth</text>
+  <text x="600" y="478" text-anchor="middle" fill="#FFF8E7" font-family="serif" font-size="21">Muthyala Amaranth &amp; Muthyala Mounika</text>
+  <text x="600" y="538" text-anchor="middle" fill="#F7D8E4" font-family="sans-serif" font-size="22">23rd December 2026 • Gangasthan Phase 2, Near Uttara Tirupati, Beside Prashanth Meadows, Nizamabad – 503003</text>
 </svg>

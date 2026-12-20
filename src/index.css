@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Royal Indian Heritage Primary Palette */
+  /* Royal South Indian Luxury Heritage Primary Palette */
   --royal-emerald: #064E3B;
   --peacock-teal: #006D77;
   --royal-sapphire: #183B75;
@@ -9,7 +9,7 @@
   --wine-maroon: #801B40;
   --rani-pink: #C52C72;
 
-  /* Royal Indian Heritage Secondary Palette */
+  /* Royal South Indian Luxury Heritage Secondary Palette */
   --royal-saffron: #E88C24;
   --champagne-gold: #D4AF37;
   --rose-gold: #C98E7D;
@@ -22,6 +22,33 @@
   --gold-champagne: #D4AF37;
   --gold-highlight: #F8E7A1;
   --gold-antique: #B8860B;
+  --gold-gradient: linear-gradient(
+    135deg,
+    #A67C24 0%,
+    #F8E7A1 28%,
+    #D4AF37 52%,
+    #B8860B 74%,
+    #F8E7A1 90%,
+    #A67C24 100%
+  );
+
+  /* Typography System — CSS Variables */
+  --font-royal: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-playfair: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-body: "Lora", Georgia, serif;
+  --font-ui: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-telugu: "Noto Serif Telugu", "Cormorant Garamond", serif;
+
+  /* Responsive Typography Scale using clamp() */
+  --fs-hero: clamp(2rem, 6.2vw, 3.4rem);         /* 32px mobile -> 54px desktop */
+  --fs-hero-opening: clamp(1.4rem, 4.8vw, 2rem); /* Fits doorway plaque cleanly */
+  --fs-family: clamp(1.65rem, 5.2vw, 2.75rem);   /* 26px–44px for long names safely */
+  --fs-section: clamp(1.75rem, 4.2vw, 2.6rem);   /* 28px mobile -> 41px desktop */
+  --fs-body: clamp(1rem, 1.5vw, 1.125rem);       /* 16px -> 18px */
+  --fs-telugu: clamp(1.0625rem, 2.1vw, 1.3125rem); /* 17px -> 21px */
+  --fs-button: clamp(0.9375rem, 1.4vw, 1.0625rem); /* 15px -> 17px */
 }
 
 @theme {
@@ -38,12 +65,13 @@
   --color-lotus: #F7D8E4;
   --color-pearl: #FFF8E7;
 
-  --font-royal: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-script: "Great Vibes", cursive;
-  --font-body: "Lora", "Poppins", Georgia, serif;
-  --font-ui: "Poppins", system-ui, -apple-system, sans-serif;
-  --font-telugu: "Noto Serif Telugu", "Cormorant Garamond", serif;
+  --font-royal: var(--font-royal);
+  --font-display: var(--font-display);
+  --font-playfair: var(--font-playfair);
+  --font-script: var(--font-script);
+  --font-body: var(--font-body);
+  --font-ui: var(--font-ui);
+  --font-telugu: var(--font-telugu);
 }
 
 @layer base {
@@ -53,10 +81,12 @@
     color: #2F1B25;
     scroll-behavior: smooth;
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
   }
 }
 
@@ -68,6 +98,10 @@
   font-family: var(--font-display);
 }
 
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
 .font-script {
   font-family: var(--font-script);
 }
@@ -76,50 +110,104 @@
   font-family: var(--font-body);
 }
 
+.font-ui {
+  font-family: var(--font-ui);
+}
+
 .font-telugu {
   font-family: var(--font-telugu);
 }
 
-/* Realistic Metallic Gold Typography */
+/* Responsive Type Utilities */
+.type-hero {
+  font-size: var(--fs-hero);
+  line-height: 1.18;
+  letter-spacing: 0.09em;
+}
+
+.type-section {
+  font-size: var(--fs-section);
+  line-height: 1.24;
+  letter-spacing: 0.06em;
+}
+
+.type-family {
+  font-size: var(--fs-family);
+  line-height: 1.32;
+}
+
+.type-body {
+  font-size: var(--fs-body);
+  line-height: 1.8;
+}
+
+.type-telugu {
+  font-size: var(--fs-telugu);
+  line-height: 1.88;
+}
+
+.type-btn {
+  font-family: var(--font-ui);
+  font-size: var(--fs-button);
+}
+
+/* Realistic Metallic Gold Typography with Subtle Soft Shine */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .metallic-gold-text {
   background: linear-gradient(
-    135deg,
+    125deg,
     #A67C24 0%,
-    #F8E7A1 26%,
-    #D4AF37 50%,
-    #B8860B 72%,
-    #F8E7A1 88%,
+    #F8E7A1 24%,
+    #D4AF37 46%,
+    #B8860B 64%,
+    #F8E7A1 82%,
     #A67C24 100%
   );
-  background-size: 200% auto;
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
+  animation: goldShimmer 9s ease-in-out infinite;
 }
 
 .metallic-gold-text-dark {
   background: linear-gradient(
-    135deg,
-    #8A6214 0%,
-    #D4AF37 32%,
-    #A67C24 56%,
-    #B8860B 78%,
-    #7B540E 100%
+    125deg,
+    #7B540E 0%,
+    #B8860B 26%,
+    #D4AF37 48%,
+    #A67C24 68%,
+    #B8860B 84%,
+    #6B4408 100%
   );
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: goldShimmer 10s ease-in-out infinite;
 }
 
 /* Metallic Gold Gradient Button with Shine Sweep */
 .btn-royal-gold {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #A67C24 0%, #D4AF37 42%, #F8E7A1 62%, #B8860B 100%);
+  font-family: var(--font-ui);
+  background: linear-gradient(135deg, #A67C24 0%, #D4AF37 38%, #F8E7A1 58%, #B8860B 100%);
   color: #2A160B;
-  box-shadow: 0 10px 28px rgba(166, 124, 36, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 28px rgba(166, 124, 36, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .btn-royal-gold::after {
@@ -127,75 +215,88 @@
   position: absolute;
   top: -50%;
   left: -65%;
-  width: 45%;
+  width: 42%;
   height: 200%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.52), transparent);
   transform: skewX(-22deg);
-  transition: left 0.65s ease;
+  transition: left 0.7s ease;
 }
 
 .btn-royal-gold:hover::after {
-  left: 125%;
+  left: 130%;
 }
 
 .btn-royal-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
-/* Silk & Banarasi Brocade Background Textures */
+.btn-royal-gold:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Kanchipuram Silk & Zari Brocade Background Textures */
 .silk-emerald-bg {
   background-color: #064E3B;
   background-image:
-    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
-    radial-gradient(circle at 15% 80%, rgba(0, 109, 119, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16) 0%, transparent 56%),
+    radial-gradient(circle at 15% 80%, rgba(0, 109, 119, 0.38) 0%, transparent 50%),
+    radial-gradient(circle at 86% 18%, rgba(128, 27, 64, 0.22) 0%, transparent 45%),
     repeating-linear-gradient(
       45deg,
-      rgba(212, 175, 55, 0.03) 0px,
-      rgba(212, 175, 55, 0.03) 2px,
-      transparent 2px,
-      transparent 16px
+      rgba(212, 175, 55, 0.032) 0px,
+      rgba(212, 175, 55, 0.032) 1.5px,
+      transparent 1.5px,
+      transparent 18px
     );
 }
 
 .silk-purple-bg {
   background-color: #512B81;
   background-image:
-    radial-gradient(circle at 50% 25%, rgba(232, 221, 245, 0.16) 0%, transparent 58%),
-    radial-gradient(circle at 12% 85%, rgba(197, 44, 114, 0.18) 0%, transparent 48%),
-    radial-gradient(circle at 88% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 50% 22%, rgba(232, 221, 245, 0.2) 0%, transparent 58%),
+    radial-gradient(circle at 12% 84%, rgba(128, 27, 64, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 88% 76%, rgba(212, 175, 55, 0.15) 0%, transparent 48%),
     repeating-linear-gradient(
       60deg,
       rgba(248, 231, 161, 0.035) 0px,
       rgba(248, 231, 161, 0.035) 1px,
       transparent 1px,
-      transparent 18px
+      transparent 20px
     );
+}
+
+.silk-family-panel {
+  background-color: #FFF8E7;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(247, 216, 228, 0.72) 0%, transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(247, 216, 228, 0.6) 0%, transparent 55%),
+    linear-gradient(160deg, #FFF8E7 0%, #FBF0F4 55%, #F7D8E4 100%);
 }
 
 .silk-teal-bg {
   background-color: #006D77;
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(248, 231, 161, 0.14) 0%, transparent 48%),
-    radial-gradient(circle at 85% 80%, rgba(6, 78, 59, 0.5) 0%, transparent 52%),
+    radial-gradient(circle at 20% 20%, rgba(248, 231, 161, 0.15) 0%, transparent 48%),
+    radial-gradient(circle at 85% 82%, rgba(6, 78, 59, 0.55) 0%, transparent 52%),
     repeating-linear-gradient(
       -45deg,
-      rgba(212, 175, 55, 0.04) 0px,
-      rgba(212, 175, 55, 0.04) 1.5px,
+      rgba(212, 175, 55, 0.038) 0px,
+      rgba(212, 175, 55, 0.038) 1.5px,
       transparent 1.5px,
-      transparent 16px
+      transparent 18px
     );
 }
 
 .silk-sapphire-bg {
   background-color: #183B75;
   background-image:
-    radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, transparent 58%),
-    radial-gradient(circle at 10% 15%, rgba(81, 43, 129, 0.35) 0%, transparent 48%),
+    radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.18) 0%, transparent 58%),
+    radial-gradient(circle at 12% 15%, rgba(81, 43, 129, 0.36) 0%, transparent 50%),
     repeating-linear-gradient(
       30deg,
-      rgba(248, 231, 161, 0.035) 0px,
-      rgba(248, 231, 161, 0.035) 1px,
+      rgba(248, 231, 161, 0.032) 0px,
+      rgba(248, 231, 161, 0.032) 1px,
       transparent 1px,
       transparent 20px
     );
@@ -207,67 +308,89 @@
     radial-gradient(circle at 12% 18%, rgba(247, 216, 228, 0.55) 0%, transparent 44%),
     radial-gradient(circle at 88% 42%, rgba(232, 221, 245, 0.52) 0%, transparent 45%),
     radial-gradient(circle at 22% 82%, rgba(232, 140, 36, 0.08) 0%, transparent 46%),
-    radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+    radial-gradient(rgba(212, 175, 55, 0.085) 1px, transparent 0);
   background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
 }
 
 .silk-wine-bg {
   background-color: #801B40;
   background-image:
-    radial-gradient(circle at 50% 30%, rgba(247, 216, 228, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 50% 30%, rgba(247, 216, 228, 0.18) 0%, transparent 56%),
     radial-gradient(circle at 85% 85%, rgba(197, 44, 114, 0.25) 0%, transparent 50%),
     repeating-linear-gradient(
       45deg,
-      rgba(248, 231, 161, 0.04) 0px,
-      rgba(248, 231, 161, 0.04) 1px,
+      rgba(248, 231, 161, 0.038) 0px,
+      rgba(248, 231, 161, 0.038) 1px,
       transparent 1px,
-      transparent 16px
+      transparent 18px
     );
 }
 
-.silk-gallery-bg {
-  background: linear-gradient(180deg, #FDF7EC 0%, #EEF6F4 52%, #F3F6FA 100%);
+.silk-closing-bg {
+  background-color: #512B81;
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(6, 78, 59, 0.07) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(24, 59, 117, 0.08) 0%, transparent 45%);
+    radial-gradient(circle at 50% 38%, rgba(212, 175, 55, 0.2) 0%, transparent 55%),
+    radial-gradient(circle at 18% 82%, rgba(197, 44, 114, 0.28) 0%, transparent 48%),
+    linear-gradient(148deg, #801B40 0%, #512B81 56%, #3A165E 100%);
 }
 
-.silk-closing-bg {
-  background: linear-gradient(145deg, #801B40 0%, #512B81 55%, #3B185F 100%);
-  background-image:
-    radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.18) 0%, transparent 55%),
-    radial-gradient(circle at 18% 80%, rgba(197, 44, 114, 0.24) 0%, transparent 48%),
-    linear-gradient(145deg, #801B40 0%, #512B81 58%, #3B185F 100%);
+/* Smooth Ornamental Gold Zari Seam Between Sections */
+.zari-seam {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #A67C24 0%,
+    #D4AF37 22%,
+    #F8E7A1 50%,
+    #D4AF37 78%,
+    #A67C24 100%
+  );
+  box-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+}
+
+/* Animated Soft Golden Border Pulse */
+@keyframes borderGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45), 0 18px 50px rgba(0, 0, 0, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(248, 231, 161, 0.3), 0 20px 56px rgba(0, 0, 0, 0.36);
+  }
+}
+
+.animate-gold-border {
+  animation: borderGlowPulse 5.5s ease-in-out infinite;
 }
 
 /* Velvet Curtain Fold Texture */
 .velvet-curtain {
   background: repeating-linear-gradient(
     90deg,
-    #5A0F2B 0px,
+    #520D27 0px,
     #801B40 12px,
-    #9E2452 22px,
+    #A02454 22px,
     #6B1334 34px,
-    #4E0C24 44px
+    #480A21 44px
   );
-  box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.48), 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 /* Carved Teak Wood Door Texture */
 .teak-door {
   background:
-    linear-gradient(135deg, rgba(248, 231, 161, 0.07) 0%, transparent 42%, rgba(0, 0, 0, 0.3) 100%),
+    linear-gradient(135deg, rgba(248, 231, 161, 0.08) 0%, transparent 42%, rgba(0, 0, 0, 0.34) 100%),
     repeating-linear-gradient(
       90deg,
-      #5B351E 0px,
-      #6C4126 7px,
-      #4F2C18 14px,
-      #73462A 22px,
-      #57321C 29px
+      #59321B 0px,
+      #6E4227 7px,
+      #4A2815 14px,
+      #78482B 22px,
+      #532E19 29px
     );
 }
 
-/* Animations */
+/* Traditional Animations */
 @keyframes gentleSway {
   0%, 100% {
     transform: rotate(-1.8deg) translateY(0px);
@@ -279,10 +402,10 @@
 
 @keyframes bellSwing {
   0%, 100% {
-    transform: rotate(-3deg);
+    transform: rotate(-3.5deg);
   }
   50% {
-    transform: rotate(3deg);
+    transform: rotate(3.5deg);
   }
 }
 
@@ -291,12 +414,12 @@
     transform: scaleY(1) scaleX(1);
     opacity: 0.96;
   }
-  30% {
-    transform: scaleY(1.09) scaleX(0.95) skewX(1.5deg);
+  28% {
+    transform: scaleY(1.1) scaleX(0.94) skewX(1.6deg);
     opacity: 1;
   }
-  60% {
-    transform: scaleY(0.94) scaleX(1.04) skewX(-1.5deg);
+  62% {
+    transform: scaleY(0.93) scaleX(1.05) skewX(-1.6deg);
     opacity: 0.88;
   }
 }
@@ -307,6 +430,15 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
   }
 }
 
@@ -326,22 +458,43 @@
 }
 
 .animate-diya-flame {
-  animation: diyaFlicker 2.2s ease-in-out infinite;
+  animation: diyaFlicker 2.1s ease-in-out infinite;
   transform-origin: bottom center;
 }
 
 .animate-mandala-slow {
-  animation: slowMandalaSpin 95s linear infinite;
+  animation: slowMandalaSpin 96s linear infinite;
+}
+
+.animate-eq-bar {
+  animation: eqBar 1.1s ease-in-out infinite;
+  transform-origin: bottom center;
 }
 
 /* Arch Card Top Shape */
 .indian-arch-card {
   border-top-left-radius: 140px;
   border-top-right-radius: 140px;
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
 }
 
+/* Subtle Temple Arch for Ceremony Cards */
+.ceremony-arch-card {
+  border-top-left-radius: 76px;
+  border-top-right-radius: 76px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+}
+
+@media (min-width: 640px) {
+  .ceremony-arch-card {
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+  }
+}
+
+/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -350,7 +503,11 @@
   .animate-sway-delayed,
   .animate-bell-swing,
   .animate-diya-flame,
-  .animate-mandala-slow {
+  .animate-mandala-slow,
+  .animate-gold-border,
+  .animate-eq-bar,
+  .metallic-gold-text,
+  .metallic-gold-text-dark {
     animation: none !important;
   }
   .btn-royal-gold::after {
