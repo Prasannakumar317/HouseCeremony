@@ -15,6 +15,9 @@ export default function Footer() {
         </p>
         <p className="font-lora mt-2 text-xs text-[#FFF8E7]/90 sm:text-sm">
           {eventDetails.schedule.displayDateFull}
+          {eventDetails.schedule.muhurthamTime
+            ? ` • Auspicious Muhurtam: ${eventDetails.schedule.muhurthamTime}`
+            : ''}
         </p>
         <p className="font-lora mt-1 max-w-xl text-xs leading-relaxed text-[#E8DDF5]/90 sm:text-sm">
           {eventDetails.venue.singleLineAddress}

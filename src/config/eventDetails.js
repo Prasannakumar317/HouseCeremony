@@ -19,8 +19,6 @@ const venueSingleLineAddress = [
   'Gangasthan Phase 2,',
   ...venueAddressLines,
 ].join(' ');
-const venueSearchQuery =
-  'Gangasthan Phase 2, Near Uttara Tirupati, Beside Prashanth Meadows, Nizamabad, Telangana 503003';
 
 export const eventDetails = {
   event: {
@@ -37,7 +35,7 @@ export const eventDetails = {
       'A New Beginning,',
       'A Lifetime of Beautiful Memories.',
     ],
-    hostedBy: 'Tatikonda & Muthyala Families',
+    hostedBy: 'Tatikonda Family',
   },
 
   family: {
@@ -69,7 +67,7 @@ export const eventDetails = {
       'Muthyala Amaranth',
       'Muthyala Mounika',
     ],
-    closingSignature: 'Tatikonda & Muthyala Families',
+    closingSignature: 'Tatikonda Family',
     teluguThanks: '🙏 ధన్యవాదాలు 🙏',
   },
 
@@ -89,9 +87,11 @@ export const eventDetails = {
      *   muhurthamTime24h: '08:45',
      *   muhurthamEndTime24h: '12:30',
      */
-    muhurthamTime: '',
-    muhurthamTime24h: '',
+    muhurthamTime: '10:00 AM',
+    muhurthamTime24h: '10:00',
     muhurthamEndTime24h: '',
+    muhurthamTeluguLabel: 'శుభ ముహూర్తం',
+    muhurthamTeluguTime: 'ఉదయం 10:00 గంటలకు',
   },
 
   venue: {
@@ -100,9 +100,7 @@ export const eventDetails = {
     addressLines: venueAddressLines,
     fullAddress: venueFullAddress,
     singleLineAddress: venueSingleLineAddress,
-    googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      venueSearchQuery
-    )}`,
+    googleMapsUrl: 'https://maps.app.goo.gl/Fy25QxJyLvwcjjX36?g_st=aw',
     /**
      * Optional verified Google Maps embed iframe URL.
      * Leave empty ('') until a verified embed pin is supplied.

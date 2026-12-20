@@ -22,6 +22,17 @@ export default function CeremonyTimeline() {
             <p className="font-telugu mt-1.5 text-lg font-bold text-[#801B40] sm:text-xl">
               శుభ కార్యక్రమాలు
             </p>
+            {eventDetails.schedule.muhurthamTime && (
+              <p className="font-ui mt-2 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border border-[#D4AF37]/70 bg-[#FFF8E7]/90 px-4 py-1 text-xs font-semibold text-[#801B40] shadow-sm sm:text-sm">
+                <span className="font-playfair">
+                  Auspicious Muhurtam: {eventDetails.schedule.muhurthamTime}
+                </span>
+                <span aria-hidden="true" className="text-[#D4AF37]">•</span>
+                <span className="font-telugu font-medium">
+                  {eventDetails.schedule.muhurthamTeluguLabel} {eventDetails.schedule.muhurthamTeluguTime}
+                </span>
+              </p>
+            )}
             <GoldenDivider className="my-5" />
           </div>
 

@@ -269,29 +269,31 @@ export default function RibbonOpening({ onComplete, onStartMusic }) {
                   className="h-10 w-1/2 origin-right border-y-2 border-[#F8E7A1] bg-gradient-to-b from-[#B32459] via-[#801B40] to-[#520C26] shadow-[0_8px_22px_rgba(0,0,0,0.48)] sm:h-11"
                 />
 
-                {/* Golden CTA Button */}
-                <motion.button
-                  type="button"
-                  onClick={handleCutRibbon}
-                  disabled={phase !== 'idle'}
-                  aria-label="Cut the Ribbon to Enter"
-                  whileHover={phase === 'idle' ? { scale: 1.05 } : {}}
-                  whileTap={phase === 'idle' ? { scale: 0.96 } : {}}
-                  animate={
-                    phase !== 'idle'
-                      ? { scale: 0.65, opacity: 0, y: 34 }
-                      : { scale: [1, 1.035, 1] }
-                  }
-                  transition={
-                    phase !== 'idle'
-                      ? { duration: 0.36 }
-                      : { duration: 2.3, repeat: Infinity, ease: 'easeInOut' }
-                  }
-                  className="btn-royal-gold absolute z-30 flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#FFF8E7] px-4 py-2.5 text-xs font-semibold tracking-wide sm:px-6 sm:py-3 sm:text-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F8E7A1]"
-                >
-                  <Scissors className="h-4 w-4 text-[#801B40] sm:h-5 sm:w-5" />
-                  <span>Cut the Ribbon to Enter</span>
-                </motion.button>
+                {/* Golden CTA Button (Dead-Center Over Ribbon) */}
+                <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+                  <motion.button
+                    type="button"
+                    onClick={handleCutRibbon}
+                    disabled={phase !== 'idle'}
+                    aria-label="Cut the Ribbon to Enter"
+                    whileHover={phase === 'idle' ? { scale: 1.05 } : {}}
+                    whileTap={phase === 'idle' ? { scale: 0.96 } : {}}
+                    animate={
+                      phase !== 'idle'
+                        ? { scale: 0.65, opacity: 0, y: 34 }
+                        : { scale: [1, 1.035, 1] }
+                    }
+                    transition={
+                      phase !== 'idle'
+                        ? { duration: 0.36 }
+                        : { duration: 2.3, repeat: Infinity, ease: 'easeInOut' }
+                    }
+                    className="btn-royal-gold pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#FFF8E7] px-4 py-2.5 text-xs font-semibold tracking-wide sm:px-6 sm:py-3 sm:text-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F8E7A1]"
+                  >
+                    <Scissors className="h-4 w-4 text-[#801B40] sm:h-5 sm:w-5" />
+                    <span>Cut the Ribbon to Enter</span>
+                  </motion.button>
+                </div>
 
                 {/* Animated Golden Scissors Cutting the Ribbon */}
                 <AnimatePresence>

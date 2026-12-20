@@ -20,13 +20,13 @@ export default function EventDetails() {
     },
     {
       icon: Clock,
-      label: 'Auspicious Muhurtham',
+      label: 'Auspicious Muhurtam',
       primary: hasMuhurtham ? eventDetails.schedule.muhurthamTime : 'To Be Announced',
-      secondary: hasMuhurtham
-        ? 'Ceremony Starting Time (IST)'
-        : 'Muhurtham timing will be shared soon',
+      secondary: hasMuhurtham ? eventDetails.schedule.muhurthamTeluguLabel : 'Muhurtham timing will be shared soon',
+      tertiary: hasMuhurtham ? eventDetails.schedule.muhurthamTeluguTime : '',
       badgeColor: '#801B40',
       usePlayfair: hasMuhurtham,
+      isTeluguSecondary: hasMuhurtham,
     },
     {
       icon: Home,
@@ -92,9 +92,18 @@ export default function EventDetails() {
                   >
                     {card.primary}
                   </h3>
-                  <p className="font-lora relative z-10 mt-1 text-sm text-[#2F1B25]/85">
+                  <p
+                    className={`${
+                      card.isTeluguSecondary ? 'font-telugu font-semibold text-[#801B40]' : 'font-lora text-[#2F1B25]/85'
+                    } relative z-10 mt-1.5 text-sm leading-relaxed`}
+                  >
                     {card.secondary}
                   </p>
+                  {card.tertiary && (
+                    <p className="font-telugu relative z-10 mt-0.5 text-sm font-medium text-[#006D77]">
+                      {card.tertiary}
+                    </p>
+                  )}
                 </motion.div>
               );
             })}

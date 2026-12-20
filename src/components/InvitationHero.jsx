@@ -155,14 +155,25 @@ export default function InvitationHero() {
 
             <GoldenDivider className="my-5" />
 
-            {/* Gold-Bordered Decorative Date Medallion in Playfair Display */}
-            <div className="relative flex flex-col items-center rounded-full border-2 border-[#D4AF37] bg-gradient-to-r from-[#512B81] via-[#6B3CA3] to-[#512B81] px-7 py-3.5 text-[#FFF8E7] shadow-[0_10px_28px_rgba(81,43,129,0.3)]">
+            {/* Gold-Bordered Decorative Date & Muhurtam Medallion in Playfair Display */}
+            <div className="relative flex flex-col items-center rounded-[28px] border-2 border-[#D4AF37] bg-gradient-to-r from-[#512B81] via-[#6B3CA3] to-[#512B81] px-7 py-4 text-[#FFF8E7] shadow-[0_10px_28px_rgba(81,43,129,0.3)] sm:px-9">
               <span className="font-playfair text-sm font-bold tracking-[0.18em] text-[#F8E7A1] sm:text-base">
                 {eventDetails.schedule.medallionDate}
               </span>
               <span className="font-ui mt-0.5 text-xs font-medium uppercase tracking-[0.24em] text-[#E8DDF5]">
                 {eventDetails.schedule.displayDay}
               </span>
+              {eventDetails.schedule.muhurthamTime && (
+                <>
+                  <div className="my-2 h-[1px] w-32 bg-gradient-to-r from-transparent via-[#F8E7A1]/80 to-transparent" />
+                  <span className="font-playfair text-xs font-semibold tracking-[0.1em] text-[#FFF8E7] sm:text-sm">
+                    Auspicious Muhurtam: {eventDetails.schedule.muhurthamTime}
+                  </span>
+                  <span className="font-telugu mt-0.5 text-xs font-medium text-[#F8E7A1] sm:text-sm">
+                    {eventDetails.schedule.muhurthamTeluguLabel} • {eventDetails.schedule.muhurthamTeluguTime}
+                  </span>
+                </>
+              )}
             </div>
 
             {/* English Invitation Message */}

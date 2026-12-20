@@ -11,14 +11,14 @@ function getTargetTimestamp() {
 }
 
 function computeRemaining(targetMs) {
-  const diff = targetMs - Date.now();
+  const diff = Math.max(0, targetMs - Date.now());
   if (diff <= 0 || Number.isNaN(diff)) {
     return { finished: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
   }
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
+  const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+  const hours = Math.max(0, Math.floor((diff / (1000 * 60 * 60)) % 24));
+  const minutes = Math.max(0, Math.floor((diff / (1000 * 60)) % 60));
+  const seconds = Math.max(0, Math.floor((diff / 1000) % 60));
   return { finished: false, days, hours, minutes, seconds };
 }
 
@@ -81,7 +81,7 @@ export default function CountdownTimer() {
             >
               <Sparkles className="h-6 w-6 text-[#F8E7A1]" />
               <p className="metallic-gold-text font-royal text-2xl font-bold sm:text-3xl">
-                The Auspicious Day Has Arrived!
+                The Auspicious Moment Has Arrived!
               </p>
               <Sparkles className="h-6 w-6 text-[#F8E7A1]" />
             </motion.div>
@@ -120,7 +120,7 @@ export default function CountdownTimer() {
 
           <p className="font-lora mt-6 text-xs font-medium tracking-wide text-[#E8DDF5] sm:text-sm">
             {hasMuhurtham
-              ? `${eventDetails.schedule.displayDateFull} • ${eventDetails.schedule.muhurthamTime} (${eventDetails.schedule.timezone})`
+              ? `${eventDetails.schedule.displayDateFull} • ${eventDetails.schedule.muhurthamTime} IST`
               : `Countdown to the Event Day • ${eventDetails.schedule.displayDateFull} (${eventDetails.schedule.timezone})`}
           </p>
         </div>

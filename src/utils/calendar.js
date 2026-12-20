@@ -29,6 +29,12 @@ export function downloadInvitationCalendar() {
     [
       eventDetails.invitationMessages.english,
       '',
+      ...(eventDetails.schedule.muhurthamTime
+        ? [
+            `Auspicious Muhurtam: ${eventDetails.schedule.muhurthamTime} IST (${eventDetails.schedule.muhurthamTeluguLabel} ${eventDetails.schedule.muhurthamTeluguTime})`,
+            '',
+          ]
+        : []),
       'With Love & Regards:',
       ...eventDetails.family.members,
       '',
@@ -66,11 +72,11 @@ export function downloadInvitationCalendar() {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Tatikonda and Muthyala Families//Griha Pravesham Invitation//EN',
+    'PRODID:-//Tatikonda Family//Griha Pravesham Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:griha-pravesham-${compactDate}@tatikonda-muthyala-families`,
+    `UID:griha-pravesham-${compactDate}@tatikonda-family`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
     ...dateLines,
     `SUMMARY:${summary}`,
@@ -84,7 +90,7 @@ export function downloadInvitationCalendar() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Tatikonda-Muthyala-Griha-Pravesham-2026.ics';
+  link.download = 'Tatikonda-Griha-Pravesham-2026.ics';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

@@ -33,9 +33,17 @@ export default function ShareInvitation() {
       'Your presence and blessings will make our new beginning even more special.',
       '',
       `📅 Date: ${eventDetails.schedule.displayDateFull}`,
+      ...(eventDetails.schedule.muhurthamTime
+        ? [
+            `⏰ Auspicious Muhurtam: ${eventDetails.schedule.muhurthamTime}`,
+            `${eventDetails.schedule.muhurthamTeluguLabel}: ${eventDetails.schedule.muhurthamTeluguTime}`,
+          ]
+        : []),
       '',
       '📍 Venue:',
       eventDetails.venue.fullAddress,
+      '',
+      `🗺️ Google Maps: ${eventDetails.venue.googleMapsUrl}`,
       '',
       'With Love & Regards,',
       '',
